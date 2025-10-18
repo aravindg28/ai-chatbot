@@ -1,0 +1,17 @@
+[tool.poetry]
+name = "ai_chatbot"
+version = "0.1.0"
+description = "Chatbot powered by AI"
+authors = ["Aravind Govindarajan"]
+package-mode = false
+
+[tool.poetry.dependencies]
+python = ">=3.12,<3.14"
+faiss-cpu = ">=1.12.0,<2.0.0"
+streamlit = "^1.50.0"
+langchain = "^1.0.0"
+gpt4all = "^2.8.2"
+
+[build-system]
+requires = ["poetry-core>=2.0.0,<3.0.0"]
+build-backend = "poetry.core.masonry.api"
