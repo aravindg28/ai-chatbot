@@ -6,19 +6,20 @@ llm = GPT4All(model="models/orca-mini-3b-gguf2-q4_0.gguf")
 
 st.title("My Chatbot")
 
-if "history" not in st.session_state:
-    st.session_state.history = []
+# Initialize chat history
+if "messages" not in st.session_state:
+    st.session_state.messages = []
 
 user_input = st.text_input("What's on your mind?")
 
 if user_input:
-    st.write(user_input)
+    st.chat_message("User").write(user_input)
+    st.session_state.messages.append({"role": "User", "content": user_input})
     with st.spinner("Thinking..."):
         response = llm.invoke(user_input)
-    st.write(response)
-    st.session_state.history.append((user_input, response))
+    st.chat_message("AI").write(response)
+    st.session_state.messages.append({"role": "AI", "content": response})
 
 # Display chat history
-for question, answer in st.session_state.history:
-    st.markdown(f"**You:** {question}")
-    st.markdown(f"**Bot:** {answer}")
+for msg in st.session_state.messages:
+    st.chat_message(msg["role"]).write(msg["content"])
