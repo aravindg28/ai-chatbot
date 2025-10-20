@@ -4,3 +4,6 @@ __pycache__/
 
 # App specific
 models/
+images/
+
+.DS_Store
